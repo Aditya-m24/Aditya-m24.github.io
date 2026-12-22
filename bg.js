@@ -14,7 +14,7 @@
   knot.position.set(3.5, 0, -2);
   group.add(knot);
 
-  const shapes = [[0x22d3ee, -5, 2, -1], [0xf472b6, -3, -3, 0], [0x22d3ee, 5, -3.5, 1]].map(([c, x, y, z], i) => {
+  const shapes = [[0x22d3ee, -8.3, 3.6, -1], [0xf472b6, -8.2, -3.8, 0], [0x22d3ee, 8.2, -3.8, 1]].map(([c, x, y, z], i) => {
     const m = new THREE.Mesh(i % 2 ? new THREE.OctahedronGeometry(0.9) : new THREE.IcosahedronGeometry(0.9), mat(c, 0.5));
     m.position.set(x, y, z);
     group.add(m);
@@ -44,6 +44,12 @@
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    /* keep the small shapes in the corners so they never sit on the text */
+    const halfW = 9 * Math.tan(Math.PI / 6) * camera.aspect, sx = Math.min(8.3, halfW * 0.88);
+    shapes[0].position.set(-sx, 3.6, -1);
+    shapes[1].position.set(-sx, -3.8, 0);
+    shapes[2].position.set(sx, -3.8, 1);
+    shapes.forEach(s => { s.material.opacity = w < 800 ? 0.3 : 0.5; });
     knot.position.x = w < 800 ? 0 : 3.5;
     knot.material.opacity = w < 800 ? 0.2 : 0.35;
   }
